@@ -1,0 +1,16 @@
+
+# IntelliJ
+.idea/
+*.iml
+
+# Maven
+target/
+
+# macOS
+.DS_Store
+__MACOSX/
+._*
+
+# Local files
+*.log
+.env
