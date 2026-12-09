@@ -1,16 +1,22 @@
-
 # IntelliJ
 .idea/
 *.iml
+*.ipr
+*.iws
 
 # Maven
 target/
 
-# macOS
-.DS_Store
-__MACOSX/
-._*
+# Java
+*.class
 
-# Local files
+# Logs
 *.log
+
+# Local configuration
 .env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db
