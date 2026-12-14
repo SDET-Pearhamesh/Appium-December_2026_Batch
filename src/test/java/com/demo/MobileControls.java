@@ -1,3 +1,4 @@
+
 package com.demo;
 
 import io.appium.java_client.AppiumBy;
@@ -14,11 +15,10 @@ import java.time.Duration;
 
 public class MobileControls {
 
-
     @Test
     public void testMobileControls() throws MalformedURLException {
 
-        // Step 1 - Tell appium which phone and which app to use
+        // Step 1 - Tell Appium which phone and which app to use
         UiAutomator2Options options = new UiAutomator2Options();
         options.setPlatformName("Android");
         options.setAutomationName("UiAutomator2");
@@ -26,80 +26,105 @@ public class MobileControls {
         options.setPlatformVersion("17");
         options.setApp("/Users/prathameshingale/Downloads/ApiDemos.apk");
 
-        // Step2- Connect client to Appium server
+        // Step 2 - Connect client to Appium Server
         AndroidDriver driver = new AndroidDriver(new URL("http://127.0.0.1:4723/"), options);
 
+        // Implicit wait - Wait up to 10 seconds while locating elements
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-        // Step 3 - Navigate to Light theme screen
+
+        // Step 3 - Navigate to Views -> Controls -> 1. Light Theme
+
         WebElement viewsButton = driver.findElement(AppiumBy.accessibilityId("Views"));
         viewsButton.click();
 
-        WebElement controlButton = driver.findElement(AppiumBy.accessibilityId("Controls"));
-        controlButton.click();
+        WebElement controlsButton = driver.findElement(AppiumBy.accessibilityId("Controls"));
+        controlsButton.click();
 
         WebElement lightThemeOption = driver.findElement(AppiumBy.accessibilityId("1. Light Theme"));
         lightThemeOption.click();
 
 
-        // Step 4 - Check enabled and Disabled buttons
-       WebElement enabledSaveButton = driver.findElement(AppiumBy.id("io.appium.android.apis:id/button"));
-       WebElement disabledSaveButton = driver.findElement(AppiumBy.id("io.appium.android.apis:id/button_disabled"));
+        // Step 4 - Check enabled and disabled buttons
 
-       boolean isFirstSaveButtonEnabled = enabledSaveButton.isEnabled();
-       boolean isSecondSaveButtonEnabled = disabledSaveButton.isEnabled();
+        // Locate both Save buttons
+        WebElement enabledSaveButton = driver.findElement(AppiumBy.id("io.appium.android.apis:id/button"));
+        WebElement disabledSaveButton = driver.findElement(AppiumBy.id("io.appium.android.apis:id/button_disabled"));
+        // isEnabled() checks whether the element is enabled
+        boolean isFirstSaveButtonEnabled = enabledSaveButton.isEnabled();
+        boolean isSecondSaveButtonEnabled = disabledSaveButton.isEnabled();
+        // Print both button states
+        System.out.println("First Save button enabled: " + isFirstSaveButtonEnabled);
+        System.out.println("Second Save button enabled: " + isSecondSaveButtonEnabled);
 
-       System.out.println(isFirstSaveButtonEnabled);
-       System.out.println(isSecondSaveButtonEnabled);
 
-       // Step 5 - Check box handling
+        // Checkbox handling
 
+        // Locate Checkbox 1 and Checkbox 2
         WebElement checkboxOne = driver.findElement(AppiumBy.accessibilityId("Checkbox 1"));
         WebElement checkboxTwo = driver.findElement(AppiumBy.accessibilityId("Checkbox 2"));
+        // Select Checkbox 2
         checkboxTwo.click();
-
-        String beforeClick = checkboxOne.getAttribute("checked");
-
+        // Read Checkbox 1's checked state before clicking
+        String checkboxOneStatusBefore = checkboxOne.getAttribute("checked");
+        // Click Checkbox 1 to change its checked state
         checkboxOne.click();
-        String afterClick = checkboxOne.getAttribute("checked");
+        // Read Checkbox 1's checked state after clicking
+        String checkboxOneStatusAfter = checkboxOne.getAttribute("checked");
+        // Print the states before and after clicking
+        System.out.println("Checkbox 1 before clicking: " + checkboxOneStatusBefore);
+        System.out.println("Checkbox 1 after clicking: " + checkboxOneStatusAfter);
 
 
-        System.out.println(beforeClick);
-        System.out.println(afterClick);
+        // Radio button handling
 
-        // Radio Button handling
+        // Locate RadioButton 2
         WebElement radioButtonTwo = driver.findElement(AppiumBy.accessibilityId("RadioButton 2"));
-
-        String before = radioButtonTwo.getAttribute("checked");
+        // Read the radio button's checked state before clicking
+        String radioButtonStatusBefore = radioButtonTwo.getAttribute("checked");
+        // Select RadioButton 2
         radioButtonTwo.click();
-        String after = radioButtonTwo.getAttribute("checked");;
+        // Read the radio button's checked state after clicking
+        String radioButtonStatusAfter = radioButtonTwo.getAttribute("checked");
+        // Print both states
+        System.out.println("RadioButton 2 before clicking: " + radioButtonStatusBefore);
+        System.out.println("RadioButton 2 after clicking: " + radioButtonStatusAfter);
 
-        System.out.println(before);
-        System.out.println(after);
 
-        // Switch handling
+        // Switch / Toggle button handling
 
-        WebElement switchOne = driver.findElement(AppiumBy.id("io.appium.android.apis:id/toggle1"));
+        // Locate the first toggle button
+        WebElement firstToggleButton = driver.findElement(AppiumBy.id("io.appium.android.apis:id/toggle1"));
+        // Read the current ON/OFF text
+        String toggleTextBefore = firstToggleButton.getText();
+        // Click the toggle to change its state
+        firstToggleButton.click();
+        // Read the updated ON/OFF text
+        String toggleTextAfter = firstToggleButton.getText();
+        // Print the toggle state before and after clicking
+        System.out.println("Toggle before clicking: " + toggleTextBefore);
+        System.out.println("Toggle after clicking: " + toggleTextAfter);
 
-        String beforeSwitchingOn = switchOne.getText();
-        switchOne.click();
-        String afterSwitchingOn = switchOne.getText();
-
-        System.out.println(beforeSwitchingOn);
-        System.out.println(afterSwitchingOn);
 
         // Dropdown handling
 
-        WebElement dropdown = driver.findElement(AppiumBy.id("io.appium.android.apis:id/spinner1"));
-        dropdown.click();
-
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(10));
-
+        // Locate the Android dropdown (Spinner)
+        WebElement planetDropdown = driver.findElement(AppiumBy.id("io.appium.android.apis:id/spinner1"));
+        // Open the dropdown to display available options
+        planetDropdown.click();
+        // Create an explicit wait with a maximum timeout of 10 seconds
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        // Locate Earth from the dropdown options
         WebElement earthOption = driver.findElement(AppiumBy.androidUIAutomator("new UiSelector().text(\"Earth\")"));
+        // Wait until Earth is visible and enabled for clicking
         wait.until(ExpectedConditions.elementToBeClickable(earthOption));
+        // Select Earth
         earthOption.click();
+        System.out.println("Selected dropdown option: Earth");
 
-        // Quit the session
+
+        // Close the Appium session
         driver.quit();
+
     }
 }
