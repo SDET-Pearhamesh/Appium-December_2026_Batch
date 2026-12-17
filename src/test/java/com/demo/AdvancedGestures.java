@@ -84,7 +84,7 @@ public class AdvancedGestures {
     }
 
 
-    @Test(priority = -3)
+    @Test
     public void scrollGesture() throws InterruptedException {
 
         driver.findElement(AppiumBy.accessibilityId("Views")).click();
@@ -135,7 +135,7 @@ public class AdvancedGestures {
                                                                     "direction" , "right" ,
                                                                     "percent" , 0.75));
 
-        Thread.sleep(2000);
+        Thread.sleep(2000); // up and Down
 
     }
 
