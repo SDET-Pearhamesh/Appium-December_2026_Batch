@@ -133,6 +133,10 @@ public class MobileActionsAndControl {
             return;
         }
         try {
+
+            // To terminate app
+            driver.terminateApp(APP_PACKAGE);
+
             if (UNINSTALL_AFTER_EACH_TEST && driver.isAppInstalled(APP_PACKAGE)) {
                 boolean removed = driver.removeApp(APP_PACKAGE);
                 System.out.println("API Demos uninstalled: " + removed);
