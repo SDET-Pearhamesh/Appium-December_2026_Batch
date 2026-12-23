@@ -47,8 +47,10 @@ public class MapPermissionHandling {
 
         // Print available choices, then select "While using the app".
         for (WebElement button : permissionButtons) {
+
             String buttonText = button.getText();
             System.out.println("Permission option: " + buttonText);
+
             if ("While using the app".equals(buttonText)) {
                 button.click();
                 break;
