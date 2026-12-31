@@ -1,5 +1,6 @@
 package com.demo;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
@@ -14,10 +15,12 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.Duration;
+import java.util.List;
 
 public class WebAppAutomationTest {
 
@@ -99,5 +102,102 @@ public class WebAppAutomationTest {
 
         driver.navigate().refresh();
         Thread.sleep(3000);
+
     }
+
+    @Test
+    public void uploadFile() {
+
+        // Open the upload page.
+        driver.get("https://the-internet.herokuapp.com/upload");
+        // Select the file downloaded on the Android device.
+        WebElement chooseFile = driver.findElement(By.id("file-upload"));
+
+        chooseFile.sendKeys("/sdcard/Download/upload-file.txt");
+
+        // Upload the selected file.
+        driver.findElement(By.id("file-submit")).click();
+
+        // Verify successful upload.
+        String uploadedFile = driver.findElement(By.id("uploaded-files")).getText();
+
+        Assert.assertEquals(uploadedFile, "upload-file.txt");
+    }
+
+    @Test(priority = 1)
+    public void downloadFile() {
+
+        // Open the download page.
+        driver.get("https://the-internet.herokuapp.com/download");
+
+        // Download the selected file.
+        WebElement file = driver.findElement(By.linkText("upload-file.txt"));
+        file.click();
+
+        System.out.println("Download requested: upload-file.txt");
+    }
+
+    @Test(priority = 4)
+    public void hardAndSoftAssertions() {
+
+        String courseName = "Appium";
+        int version = 4;
+        boolean isSuccessful = false;
+
+        // Hard assert: execution stops at the first failure.
+        Assert.assertTrue(isSuccessful); // Intentionally fails.
+        Assert.assertEquals(version, 5);
+        Assert.assertEquals(version, 5, "Version did not match");
+        Assert.assertEquals(courseName, "Appium", "Course name did not match");
+
+        // To demonstrate soft assertions, comment out failing hard asserts above.
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertTrue(isSuccessful);
+        softAssert.assertEquals(version, 5, "Version did not match");
+        softAssert.assertAll(); // Required to report collected failures.
+
+    }
+
+    @Test(priority = 3)
+    public void openAndroidNotifications() throws InterruptedException {
+
+        driver.get("https://the-internet.herokuapp.com/download");
+
+        // Open the notification panel and print visible text.
+        driver.openNotifications();
+        Thread.sleep(2000);
+
+        List<WebElement> texts = driver.findElements(By.className("android.widget.TextView"));
+
+        for (WebElement element : texts) {
+
+            String value = element.getText();
+
+            if (!value.isEmpty()) {
+                System.out.println("Notification: " + value);
+            }
+        }
+
+        // To close notification - press back (easy) or do swipe gesture
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+    }
+
+    @Test(priority = 2)
+    public void readAndWriteClipboard() {
+
+        // Copy text into clipboard, then read it back.
+        String expectedText = "Appium Day 16 - Clipboard";
+        driver.setClipboardText(expectedText);
+        String clipboardText = driver.getClipboardText();
+
+        // Enter the copied text into API Demos' Search field.
+        driver.findElement(AppiumBy.accessibilityId("App")).click();
+        driver.findElement(AppiumBy.accessibilityId("Search")).click();
+        driver.findElement(AppiumBy.accessibilityId("Invoke Search")).click();
+
+        WebElement searchField = driver.findElement(AppiumBy.id("io.appium.android.apis:id/txt_query_prefill"));
+        searchField.sendKeys(clipboardText);
+        Assert.assertEquals(searchField.getText(), expectedText);
+    }
+
 }
