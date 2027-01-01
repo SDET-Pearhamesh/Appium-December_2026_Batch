@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # 📱 Appium Automation with Java
@@ -10,120 +9,95 @@
 ![Android](https://img.shields.io/badge/Android-UiAutomator2-BBE7CF?style=for-the-badge&labelColor=30364A)
 ![TestNG](https://img.shields.io/badge/Testing-TestNG-E4D4F7?style=for-the-badge&labelColor=30364A)
 
-**Learn one concept. Run one example. Build confidence with real Android automation.**
+**Learn one concept. Run one example. Build confidence with real mobile automation.**
 
-[📚 Course PDFs](./01-Day-Wise-Material) | [💻 Java Tests](./src/test/java/com/demo) | [⚙️ Maven Configuration](./pom.xml)
+[📚 Course material](./01-Day-Wise-Material) · [💻 Java tests](./src/test/java/com/demo) · [⚙️ Maven configuration](./pom.xml)
 
 </div>
 
 ---
 
-## 🌟 About This Repository
+## About this repository
 
-This repository contains **day-wise reference PDFs** and **hands-on Appium Java automation examples**.
+This repository contains day-wise Appium reference material and simple Java automation examples. The main application used for Android practice is **API Demos**. Mobile browser, Google Maps and system-level examples are used where they make a particular concept easier to demonstrate.
 
-The examples primarily use the **API Demos Android application**, with other applications for specific Android system interactions.
-
-### 🛠️ Technology Stack
+## Technology stack
 
 | Technology | Purpose |
 |---|---|
-| ☕ Java | Programming language |
-| 📱 Appium | Mobile automation framework |
-| 🤖 UiAutomator2 | Android automation driver |
-| 🧪 TestNG | Test execution and annotations |
-| 📦 Maven | Dependency management |
-| 💻 IntelliJ IDEA | Development environment |
-| 🔍 Appium Inspector | Inspecting Android UI elements |
-| 🔧 ADB | Communication with Android devices |
+| Java | Programming language |
+| Appium | Mobile automation framework |
+| UiAutomator2 | Android automation driver |
+| TestNG | Test execution and annotations |
+| Maven | Dependency management |
+| IntelliJ IDEA | Development environment |
+| Appium Inspector | Inspecting mobile elements |
+| ADB | Communication with Android devices |
 
----
+## Day-wise learning roadmap
 
-## 📚 Day-Wise Learning Roadmap
-
-| Day | Topics Covered | GitHub Branch |
+| Day | Topics covered | Branch |
 |:---:|---|:---:|
-| 01 | Manual vs Automation Testing, Appium Introduction | [DAY-01](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-01) |
-| 02 | Mobile App Types, Android Studio, Emulator, Appium Tools | [DAY-02](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-02) |
-| 03 | ADB, UiAutomator2, Locators, GitHub Basics | [DAY-03](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-03) |
-| 04 | First Appium Test Using Java and TestNG | [DAY-04](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-04) |
-| 05 | Basic Commands, Element States, Waits | [DAY-05](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-05) |
-| 06 | Checkboxes, Radio Buttons, Switches, Dropdowns | [DAY-06](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-06) |
-| 07 | TestNG Annotations, Double Tap, UiScrollable | [DAY-07](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-07) |
-| 08 | Long Press, Pinch Open, Pinch Close | [DAY-08](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-08) |
-| 09 | Scroll, Swipe, Fling Gestures, TestNG Priority | [DAY-09](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-09) |
-| 10 | App Lifecycle, Screen Orientation, Alerts, Drag and Drop | [DAY-10](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-10) |
-| 11 | Android Navigation, Keyboard Control, Key Events, App Backgrounding | [DAY-11](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-11) |
-| 12 | Runtime Permissions, Toast Messages, Screenshots | [DAY-12](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-12) |
+| 01 | Manual testing, automation testing and Appium introduction | [DAY-01](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-01) |
+| 02 | Mobile app types, Android Studio, emulator and Appium tools | [DAY-02](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-02) |
+| 03 | ADB, UiAutomator2, appPackage, appActivity and basic locators | [DAY-03](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-03) |
+| 04 | First Appium test with Java and TestNG | [DAY-04](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-04) |
+| 05 | Basic element commands, element states and waits | [DAY-05](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-05) |
+| 06 | Checkboxes, radio buttons, switches and dropdowns | [DAY-06](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-06) |
+| 07 | TestNG annotations, double tap and UiScrollable | [DAY-07](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-07) |
+| 08 | Long press, pinch open and pinch close | [DAY-08](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-08) |
+| 09 | Scroll, swipe, fling gestures and TestNG priority | [DAY-09](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-09) |
+| 10 | App lifecycle, orientation, alerts and drag and drop | [DAY-10](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-10) |
+| 11 | Android navigation, keyboard control, key events and app backgrounding | [DAY-11](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-11) |
+| 12 | Runtime permissions, toast messages and screenshots | [DAY-12](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-12) |
+| 13 | Screen recording, SeekBar/Slider and Day 12 revision | [DAY-13](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-13) |
+| 14 | Native app to WEBVIEW context switching, browser content and Fluent Wait | [DAY-14](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-14) |
+| 15 | Mobile Chrome, navigation, web locators, XPath, CSS and assertions | [DAY-15](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-15) |
+| 16 | File upload/download, clipboard and Android notifications | [DAY-16](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-16) |
+| 17 | DOM basics, web locators, XPath syntax, functions, operators and axes | [DAY-17](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-17) |
+| 18 | CSS selectors, native Android locators, dynamic elements, UiScrollable, POM and emulator vs real device | [DAY-18](https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch/tree/DAY-18) |
 
-> 📌 **Note:** Each day has its own Git branch. Open the respective branch to access its code and available reference notes. Content on `main` depends on what has been merged.
+> Each day has its own branch. Open the respective branch to access its code and available reference notes. Content on `main` depends on what has been merged.
 
----
+## Environment setup
 
-## 🚀 Environment Setup
+Install Java JDK, IntelliJ IDEA, Maven, Node.js, Appium Server, the UiAutomator2 driver, Android Studio, Android SDK Platform-Tools and Appium Inspector.
 
-### Step 1: Install Required Tools
-
-Make sure the following tools are installed:
-
-- Java JDK
-- IntelliJ IDEA
-- Maven
-- Node.js
-- Appium Server
-- UiAutomator2 Driver
-- Android Studio
-- Android SDK Platform-Tools
-- Appium Inspector
-
-### Step 2: Clone the Repository
-
-Open IntelliJ IDEA → **Get from VCS**.
-
-Paste this URL:
+### Clone the repository
 
 ```bash
-https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch.git
+git clone https://github.com/SDET-Pearhamesh/Appium-December_2026_Batch.git
+cd Appium-December_2026_Batch
 ```
 
-Open the project and allow Maven to download the dependencies from `pom.xml`.
+Open the project in IntelliJ IDEA and allow Maven to download the dependencies from `pom.xml`.
 
-### Step 3: Start Your Android Device
+### Start an Android device
 
-You can use an Android emulator or a physical Android device with USB debugging enabled.
-
-Check connected devices:
+Use an emulator or a physical Android device with USB debugging enabled.
 
 ```bash
 adb devices
 ```
 
-Expected example:
+Example output:
 
 ```text
 List of devices attached
 emulator-5554    device
 ```
 
-### Step 4: Start Appium Server
-
-Open a terminal and run:
+### Start Appium Server
 
 ```bash
 appium
 ```
 
-Default server address:
+The examples connect to `http://127.0.0.1:4723/`. Keep the Appium server running while executing tests.
 
-```text
-http://127.0.0.1:4723/
-```
+### Update device configuration
 
-Keep the Appium server running while executing tests.
-
-### Step 5: Configure Your Java Test
-
-Update the device details and APK location according to your computer.
+Device name, Android version and APK path can be different on every computer. Update them in the Java test before running it.
 
 ```java
 UiAutomator2Options options = new UiAutomator2Options();
@@ -135,99 +109,60 @@ options.setPlatformVersion("17");
 options.setApp("/path/to/ApiDemos.apk");
 ```
 
-> ⚠️ Device ID, Android version, and APK path may differ from one computer to another.
-
-### Step 6: Run Automation Tests
+### Run a test
 
 1. Open `src/test/java/com/demo`.
-2. Select the Java class you want to execute.
-3. Click the green **Run** icon in IntelliJ IDEA.
-4. Observe the execution on the Android device.
-5. Check the TestNG execution results.
+2. Open the required Java class.
+3. Confirm that the device and Appium server are running.
+4. Run the class or the TestNG test from IntelliJ IDEA.
+5. Observe the actions on the Android device and the TestNG result in the console.
 
----
-
-## 📂 Project Structure
+## Project structure
 
 ```text
 Appium-December_2026_Batch/
-│
 ├── 01-Day-Wise-Material/
-│   └── Day-wise PDF reference notes
-│
-├── src/
-│   └── test/
-│       └── java/
-│           └── com/
-│               └── demo/
-│                   └── Appium Java test classes
-│
+│   └── Day-wise PDF reference material
+├── src/test/java/com/demo/
+│   └── Appium Java test classes
 ├── pom.xml
-│
 └── README.md
 ```
 
----
-
-## 🌿 GitHub Branches
-
-Every day's code is maintained in a separate branch.
-
-### Check Available Branches
-
-```bash
-git branch -a
-```
-
-### Switch to a Particular Day
-
-Example: Day 12
+## Working with branches
 
 ```bash
 git fetch origin
-git switch DAY-12
+git branch -a
+git switch DAY-18
 ```
 
-### Get Latest Updates from Main
+To return to the main branch:
 
 ```bash
 git switch main
 git pull origin main
 ```
 
-> 💡 Save or commit your local changes before switching branches. Avoid pushing directly to `main` unless instructed.
+Save or commit local changes before switching branches.
 
----
+## Common checks
 
-## 🛠️ Common Issues and Solutions
-
-| Issue | Possible Solution |
+| Problem | First check |
 |---|---|
-| 📱 Device not detected | Run `adb devices` and check emulator / USB debugging |
-| 🔌 Appium connection refused | Start Appium server and verify port `4723` |
-| 📁 APK not found | Verify the path passed to `options.setApp()` |
-| ☕ Java import errors | Reload Maven dependencies |
-| 🔎 Element not found | Inspect the element using Appium Inspector |
-| ⏳ Timeout exception | Verify the screen, locator, and wait condition |
-| 🔐 Permission popup missing | Check app permissions and reset capabilities |
-| 💻 Tests not running | Verify TestNG, JDK, Maven, and device configuration |
-
----
-
-## 🎯 Learning Approach
-
-- 📖 Read the day-wise PDF reference notes.
-- 💻 Understand the Java code.
-- 📱 Execute tests on an Android device.
-- 🔍 Explore elements using Appium Inspector.
-- 🧪 Experiment with different locators and commands.
-- 🚀 Practice automation concepts regularly.
+| Device is not detected | Run `adb devices` and check USB debugging or emulator status |
+| Appium connection is refused | Start Appium and verify port `4723` |
+| APK is not found | Check the path passed to `options.setApp()` |
+| Element is not found | Confirm the screen and inspect the element again |
+| Dynamic element is not ready | Use an explicit or Fluent Wait instead of a fixed sleep |
+| Scroll target is not visible | Use `UiScrollable` or a suitable scroll gesture |
+| Maven imports are red | Reload Maven dependencies in IntelliJ IDEA |
 
 ---
 
 <div align="center">
 
-### 🚀 Learn • Practice • Automate
+### Learn · Practice · Automate
 
 **Appium + Java | December 2026 Batch**
 
